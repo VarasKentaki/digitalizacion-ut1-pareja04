@@ -5,6 +5,9 @@ basic.forever(function () {
     Luz = input.lightLevel()
     temperatura = input.temperature()
     Tiempo = input.runningTime()
+    serial.writeValue("luz", Luz)
+    serial.writeValue("\"temperatura\"", temperatura)
+    serial.writeValue("\"tiempo\"", Tiempo)
     basic.showString("" + (temperatura))
     if (temperatura >= 10 && temperatura <= 12) {
         basic.showIcon(IconNames.Yes)
