@@ -1,25 +1,30 @@
-let Luz = 0
 let temperatura = 0
-let Tiempo = 0
+let Luz = 0
+let acc = 0
+let estado = 0
 basic.forever(function () {
-    Luz = input.lightLevel()
     temperatura = input.temperature()
-    Tiempo = input.runningTime()
-    serial.writeValue("luz", Luz)
-    serial.writeValue("\"temperatura\"", temperatura)
-    serial.writeValue("\"tiempo\"", Tiempo)
-    basic.showString("" + (temperatura))
-    if (temperatura >= 10 && temperatura <= 12) {
-        basic.showIcon(IconNames.Yes)
-    } else {
-        music.play(music.tonePlayable(262, music.beat(BeatFraction.Whole)), music.PlaybackMode.UntilDone)
-        basic.clearScreen()
+    Luz = input.lightLevel()
+    acc = input.acceleration(Dimension.Z)
+    estado = 0
+    if (temperatura > 12) {
+        estado = 1
     }
-    if (Luz > 0 && Tiempo > 3000) {
+    if (Luz > 50) {
+        estado = 1
+    }
+    if (acc > 1500 || acc < -1500) {
+        estado = 1
+    }
+    if (estado == 1) {
+        pins.digitalWritePin(DigitalPin.P0, 1)
         basic.showIcon(IconNames.No)
-        music.play(music.stringPlayable("C D E F G A B C5 ", 120), music.PlaybackMode.UntilDone)
-        Tiempo += 0
+        music.playTone(262, 1000)
     } else {
+        pins.digitalWritePin(DigitalPin.P0, 0)
         basic.clearScreen()
     }
+    serial.writeLine("temp,lux,acc,alert")
+    serial.writeLine("" + temperatura + "," + Luz + "," + acc + "," + estado)
+    basic.pause(2000)
 })
