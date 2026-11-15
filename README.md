@@ -17,7 +17,9 @@
 <p>
   <a href="https://varaskentaki.github.io/digitalizacion-ut1-pareja04/">🌐 Ver página del proyecto</a>
   ·
-  <a href="https://canva.link/yenp6dakjhs2dt9">🎨 Abrir presentación</a>
+  <a href="https://canva.link/yenp6dakjhs2dt9">🎨 Ver Canva · Tema 1</a>
+  ·
+  <a href="https://www.canva.com/design/DAHbA2hWZxg/f7CRsZ8l-lfxbfcs5iOoZw/edit">🎨 Ver Canva · Tema 2</a>
   ·
   <a href="https://github.com/VarasKentaki/digitalizacion-ut1-pareja04">💻 Ver repositorio</a>
 </p>
@@ -164,6 +166,7 @@ pin digital **P0**, que simula un relé de refrigeración o ventilación.
 
 ### Créditos
 
+- **Integrantes:** Álvaro Varas y Camila Yomaira.
 - Hardware: **BBC micro:bit v2**.
 - Programación: **Microsoft MakeCode** y JavaScript.
 - Caso de estudio: **Quesería Artesanal Montes de Zamora S.L.**
