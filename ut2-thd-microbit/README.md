@@ -307,9 +307,8 @@ se plantean como evolución del proyecto:
 
 ### Integrantes
 
-- [Nombre del integrante 1]
-- [Nombre del integrante 2]
-- [Nombre del integrante 3]
+- Álvaro Varas
+- Camila Yomaira
 
 ### Créditos
 
