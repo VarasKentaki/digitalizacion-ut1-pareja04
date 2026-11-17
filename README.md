@@ -62,6 +62,11 @@ flowchart LR
 Consulta la documentación específica de [UT1](ut1-it-ot/README.md) y
 [UT2](ut2-thd-microbit/README.md).
 
+También puedes consultar las versiones renderizadas en GitHub Pages:
+
+- [🌐 Ver documentación de UT1 en GitHub Pages](https://varaskentaki.github.io/digitalizacion-ut1-pareja04/ut1-it-ot/)
+- [🌐 Ver documentación de UT2 en GitHub Pages](https://varaskentaki.github.io/digitalizacion-ut1-pareja04/ut2-thd-microbit/)
+
 ## 🧀 UT2 · Control inteligente con micro:bit
 
 La BBC micro:bit v2 mide temperatura, luz y aceleración, procesa las lecturas
