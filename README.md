@@ -42,16 +42,7 @@ riesgo de deterioro de los lotes.
 
 ## 🗺️ Evolución del proyecto
 
-```mermaid
-flowchart LR
-    U1["📋 UT1<br/>Análisis IT/OT"] --> U2["⚙️ UT2<br/>Sensores y Edge Computing"]
-    U2 --> U3["🌐 UT3<br/>Aplicación web y visualización"]
-
-    classDef phase fill:#f4efe9,stroke:#8B5E3C,stroke-width:2px,color:#2d211b;
-    classDef future fill:#eaf5ef,stroke:#2E8B57,stroke-width:2px,color:#173d29;
-    class U1,U2 phase;
-    class U3 future;
-```
+![Evolución del proyecto](assets/diagrams/01-evolucion-proyecto.svg)
 
 | Fase | Enfoque | Estado |
 |---|---|---|
@@ -80,26 +71,7 @@ localmente y activa una respuesta inmediata cuando detecta una anomalía.
 
 </div>
 
-```mermaid
-flowchart LR
-    S["🌡️ Sensores<br/>temperatura · luz · aceleración"] --> M["⚙️ micro:bit v2<br/>procesamiento local"]
-    M --> Q{"¿Algún umbral<br/>superado?"}
-    Q -->|"Sí"| A["🚨 Alerta local<br/>icono · sonido · P0 = 1"]
-    Q -->|"No"| N["✅ Estado normal<br/>pantalla limpia · P0 = 0"]
-    M --> J["📡 JSON por USB serie<br/>115200 baudios"]
-    J --> W["💻 Ordenador<br/>base para UT3"]
-
-    classDef sensor fill:#fff6dd,stroke:#d69e2e,stroke-width:2px,color:#573b00;
-    classDef device fill:#e8f1ff,stroke:#2b6cb0,stroke-width:2px,color:#17365d;
-    classDef alert fill:#ffe8e8,stroke:#c53030,stroke-width:2px,color:#63171b;
-    classDef normal fill:#e8f8ef,stroke:#2f855a,stroke-width:2px,color:#1c4532;
-    classDef data fill:#f1eaff,stroke:#805ad5,stroke-width:2px,color:#322659;
-    class S sensor;
-    class M device;
-    class A alert;
-    class N normal;
-    class J,W data;
-```
+![Funcionamiento general de UT2](assets/diagrams/02-funcionamiento-general-ut2.svg)
 
 El ciclo se ejecuta cada **2000 ms**. El umbral de luz es provisional y debe
 calibrarse con mediciones reales de la cámara.

@@ -16,65 +16,14 @@ condiciones localmente y comunica el resultado por USB serie.
 
 ## Arquitectura del sistema
 
-```mermaid
-flowchart LR
-    T["🌡️ Temperatura"] --> M["⚙️ BBC micro:bit v2<br/>lectura y procesamiento local"]
-    L["💡 Luz"] --> M
-    Z["📳 Acelerómetro<br/>eje Z"] --> M
-    M --> Q{"¿Algún umbral<br/>superado?"}
-    Q -->|"Temperatura"| G["👻 Ghost"]
-    Q -->|"Luz"| R["🐢 Tortoise"]
-    Q -->|"Movimiento"| X["😞 Sad"]
-    G --> A["🚨 Alerta final<br/>No · sonido · P0 = 1"]
-    R --> A
-    X --> A
-    Q -->|"No"| N["✅ Pantalla limpia<br/>P0 = 0"]
-    M --> J["📡 JSON por USB<br/>115200 baudios"]
-    J --> W["💻 Ordenador<br/>futura UT3"]
-
-    classDef sensor fill:#fff6dd,stroke:#d69e2e,stroke-width:2px,color:#573b00;
-    classDef device fill:#e8f1ff,stroke:#2b6cb0,stroke-width:2px,color:#17365d;
-    classDef warning fill:#fff0d9,stroke:#dd6b20,stroke-width:2px,color:#652b19;
-    classDef alert fill:#ffe8e8,stroke:#c53030,stroke-width:2px,color:#63171b;
-    classDef normal fill:#e8f8ef,stroke:#2f855a,stroke-width:2px,color:#1c4532;
-    classDef data fill:#f1eaff,stroke:#805ad5,stroke-width:2px,color:#322659;
-    class T,L,Z sensor;
-    class M device;
-    class G,R,X warning;
-    class A alert;
-    class N normal;
-    class J,W data;
-```
+![Arquitectura detallada de UT2](../assets/diagrams/05-arquitectura-detallada-ut2.svg)
 
 ## Funcionamiento del programa
 
 El programa configura USB TX/RX a **115200 baudios**, reproduce dos veces una
 melodía de bienvenida y ejecuta un ciclo de lectura cada **2000 ms**:
 
-```mermaid
-flowchart TD
-    I["▶️ Inicio"] --> C["Configurar USB<br/>115200 baudios"]
-    C --> B["🔔 Melodía de bienvenida<br/>dos repeticiones"]
-    B --> S["📥 Leer temperatura,<br/>luz y aceleración"]
-    S --> E{"⚖️ Evaluar umbrales"}
-    E -->|"Incidencia"| A["🚨 Mostrar No<br/>activar P0"]
-    E -->|"Sin incidencia"| O["✅ Limpiar pantalla<br/>apagar P0"]
-    A --> J["📤 Enviar JSON"]
-    O --> J
-    J --> P["⏱️ Esperar 2000 ms"]
-    P --> S
-
-    classDef start fill:#e8f1ff,stroke:#2b6cb0,stroke-width:2px,color:#17365d;
-    classDef check fill:#fff6dd,stroke:#d69e2e,stroke-width:2px,color:#573b00;
-    classDef alert fill:#ffe8e8,stroke:#c53030,stroke-width:2px,color:#63171b;
-    classDef normal fill:#e8f8ef,stroke:#2f855a,stroke-width:2px,color:#1c4532;
-    classDef data fill:#f1eaff,stroke:#805ad5,stroke-width:2px,color:#322659;
-    class I,C,B start;
-    class S,E,P check;
-    class A alert;
-    class O normal;
-    class J data;
-```
+![Ciclo de funcionamiento del programa](../assets/diagrams/06-ciclo-programa.svg)
 
 ### Umbrales y respuestas
 
