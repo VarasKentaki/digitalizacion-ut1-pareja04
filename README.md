@@ -1,62 +1,130 @@
+<div align="center">
+
 # 🧀 Digitalización de una quesería artesanal
 
-## Proyecto integrador de Industria 4.0 e IoT · Pareja 04
+### Proyecto integrador de Industria 4.0 e IoT · Pareja 04
 
-Este repositorio documenta la digitalización de la supervisión de las cámaras de maduración y curado de **Quesería Artesanal Montes de Zamora S.L.**
+<p>
+  <img src="https://img.shields.io/badge/Empresa-Quesería%20Artesanal-8B5E3C" alt="Quesería artesanal">
+  <img src="https://img.shields.io/badge/Ubicación-Castilla%20y%20León-2E8B57" alt="Castilla y León">
+  <img src="https://img.shields.io/badge/IoT-Monitorización-00AEEF" alt="IoT">
+  <img src="https://img.shields.io/badge/Edge%20Computing-micro%3Abit%20v2-5C2D91" alt="Edge Computing">
+</p>
 
-- **UT1:** análisis del contexto de la empresa y del entorno IT/OT.
-- **UT2:** prototipo con BBC micro:bit v2, sensores, alertas locales y comunicación serie.
-- **UT3:** evolución prevista para recepción, almacenamiento y visualización web.
+> Transformación digital de la supervisión de las cámaras de maduración y
+> curado de **Quesería Artesanal Montes de Zamora S.L.**
 
-## Diagrama general
+<p>
+  <a href="https://varaskentaki.github.io/digitalizacion-ut1-pareja04/">🌐 Ver página del proyecto</a>
+  ·
+  <a href="https://canva.link/yenp6dakjhs2dt9">🎨 Ver presentación</a>
+  ·
+  <a href="https://github.com/VarasKentaki/digitalizacion-ut1-pareja04">💻 Ver repositorio</a>
+</p>
+
+</div>
+
+---
+
+## 🏭 Contexto y objetivo
+
+| Dato | Información |
+|---|---|
+| **Empresa** | Quesería Artesanal Montes de Zamora S.L. |
+| **Ubicación** | Fuentesaúco / Toro, Zamora (Castilla y León) |
+| **Entorno OT** | Cámara de maduración y curado de queso |
+| **Tecnologías** | Industria 4.0, IoT y Edge Computing |
+
+El proyecto mejora la supervisión de la cámara mediante sensores, procesamiento
+local y comunicación de datos. Se pretende detectar rápidamente temperaturas
+superiores a **12 °C**, entradas de luz o movimientos anómalos para reducir el
+riesgo de deterioro de los lotes.
+
+## 🗺️ Evolución del proyecto
 
 ```mermaid
 flowchart LR
-    A["Proceso físico de la quesería"] --> B["UT1: análisis IT/OT"]
-    B --> C["UT2: sensores y Edge Computing"]
-    C --> D["JSON por USB serie"]
-    D --> E["UT3: aplicación web prevista"]
+    U1["📋 UT1<br/>Análisis IT/OT"] --> U2["⚙️ UT2<br/>Sensores y Edge Computing"]
+    U2 --> U3["🌐 UT3<br/>Aplicación web y visualización"]
+
+    classDef phase fill:#f4efe9,stroke:#8B5E3C,stroke-width:2px,color:#2d211b;
+    classDef future fill:#eaf5ef,stroke:#2E8B57,stroke-width:2px,color:#173d29;
+    class U1,U2 phase;
+    class U3 future;
 ```
 
-## Contexto y problema
+| Fase | Enfoque | Estado |
+|---|---|---|
+| **UT1** | Análisis de la empresa, el entorno OT y el problema de conservación. | Documentada |
+| **UT2** | Supervisión con BBC micro:bit v2, alertas locales y comunicación serie. | Prototipo funcional |
+| **UT3** | Recepción, almacenamiento, gráficas y notificaciones web. | Mejora futura |
 
-La cámara necesita condiciones estables. Una temperatura superior a **12 °C**, un aumento de luz que pueda indicar una puerta abierta o un movimiento brusco pueden generar una incidencia.
+Consulta la documentación específica de [UT1](ut1-it-ot/README.md) y
+[UT2](ut2-thd-microbit/README.md).
 
-El prototipo demuestra supervisión local y preparación de datos; no sustituye a un sistema industrial certificado.
+## 🧀 UT2 · Control inteligente con micro:bit
 
-## UT1 y UT2
+La BBC micro:bit v2 mide temperatura, luz y aceleración, procesa las lecturas
+localmente y activa una respuesta inmediata cuando detecta una anomalía.
 
-La documentación específica está en [`ut1-it-ot/README.md`](ut1-it-ot/README.md) y [`ut2-thd-microbit/README.md`](ut2-thd-microbit/README.md).
+<div align="center">
 
-El programa actual configura USB serie a 115200 baudios, reproduce una melodía de bienvenida dos veces, lee los sensores cada 2000 ms, muestra `Ghost`, `Tortoise` o `Sad` según el tipo de incidencia, activa P0 y termina mostrando `No` cuando existe alerta. Sin alerta, apaga P0 y limpia la pantalla.
+| 🌡️ Temperatura | 💡 Luz | 📳 Movimiento | ⚡ Actuación |
+|:---:|:---:|:---:|:---:|
+| Límite: **12 °C** | Umbral inicial: **50** | **±1500 mg** en eje Z | Icono · sonido · P0 |
 
-La melodía no se identifica oficialmente como Zelda en el código; se documenta como una secuencia de tonos de bienvenida.
+</div>
 
-## Ejecutar
+```mermaid
+flowchart LR
+    S["🌡️ Sensores<br/>temperatura · luz · aceleración"] --> M["⚙️ micro:bit v2<br/>procesamiento local"]
+    M --> Q{"¿Algún umbral<br/>superado?"}
+    Q -->|"Sí"| A["🚨 Alerta local<br/>icono · sonido · P0 = 1"]
+    Q -->|"No"| N["✅ Estado normal<br/>pantalla limpia · P0 = 0"]
+    M --> J["📡 JSON por USB serie<br/>115200 baudios"]
+    J --> W["💻 Ordenador<br/>base para UT3"]
 
-1. Abre [Microsoft MakeCode para micro:bit](https://makecode.microbit.org/).
-2. Importa el repositorio o copia [`main.ts`](main.ts).
-3. Descarga el programa en una BBC micro:bit v2.
-4. Lee la salida con un monitor serie a **115200 baudios**.
-
-Ejemplo:
-
-```json
-{"temp":10,"lux":20,"acc":350,"alert":0}
+    classDef sensor fill:#fff6dd,stroke:#d69e2e,stroke-width:2px,color:#573b00;
+    classDef device fill:#e8f1ff,stroke:#2b6cb0,stroke-width:2px,color:#17365d;
+    classDef alert fill:#ffe8e8,stroke:#c53030,stroke-width:2px,color:#63171b;
+    classDef normal fill:#e8f8ef,stroke:#2f855a,stroke-width:2px,color:#1c4532;
+    classDef data fill:#f1eaff,stroke:#805ad5,stroke-width:2px,color:#322659;
+    class S sensor;
+    class M device;
+    class A alert;
+    class N normal;
+    class J,W data;
 ```
 
-## Recursos
+El ciclo se ejecuta cada **2000 ms**. El umbral de luz es provisional y debe
+calibrarse con mediciones reales de la cámara.
 
-| Recurso | Uso |
+## 🧩 Recursos
+
+| Recurso | Descripción |
 |---|---|
 | [`main.ts`](main.ts) | Código actual del prototipo. |
-| [`main.blocks`](main.blocks) | Versión visual anterior; debe regenerarse en MakeCode si se necesita sincronizarla. |
+| [`main.blocks`](main.blocks) | Representación visual del programa. |
 | [`pxt.json`](pxt.json) | Configuración del proyecto micro:bit. |
-| [`ut1-it-ot/`](ut1-it-ot/) | Documentación de UT1 y carcasa. |
+| [`ut1-it-ot/`](ut1-it-ot/) | Documentación del análisis IT/OT y carcasa. |
 | [`ut2-thd-microbit/`](ut2-thd-microbit/) | Documentación técnica de UT2. |
-| [`Makefile`](Makefile) | Comandos de compilación, despliegue y pruebas. |
+| [`Makefile`](Makefile) | Comandos de compilación y pruebas. |
 
-## Autores
+## 🚀 Probar el proyecto
+
+1. Abre [Microsoft MakeCode para micro:bit](https://makecode.microbit.org/).
+2. Selecciona **Importar** → **Importar URL**.
+3. Introduce `https://github.com/varaskentaki/digitalizacion-ut1-pareja04`.
+4. Descarga el programa en una BBC micro:bit v2.
+5. Lee la salida con un monitor serie a **115200 baudios**.
+
+## 👥 Autores
 
 - Álvaro Varas
 - Camila Yomaira
+
+<div align="center">
+
+🧀 **Industria 4.0 · IoT · Edge Computing · Digitalización**
+
+</div>
