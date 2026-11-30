@@ -17,7 +17,7 @@
 <p>
   <a href="https://varaskentaki.github.io/digitalizacion-ut1-pareja04/">🌐 Ver página del proyecto</a>
   ·
-  <a href="https://canva.link/yenp6dakjhs2dt9">🎨 Ver presentación</a>
+  <a href="https://canva.link/8lub0fvlmt75bd2">🎨 Ver presentación</a>
   ·
   <a href="https://github.com/VarasKentaki/digitalizacion-ut1-pareja04">💻 Ver repositorio</a>
 </p>

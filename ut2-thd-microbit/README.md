@@ -23,6 +23,17 @@ condiciones localmente y comunica el resultado por USB serie.
 El programa configura USB TX/RX a **115200 baudios**, reproduce dos veces una
 melodía de bienvenida y ejecuta un ciclo de lectura cada **2000 ms**:
 
+> 🧭 **Señal de inicio:** al encenderse, la micro:bit reproduce dos veces una
+> melodía de bienvenida 🎶. Es la señal de que el nodo está arrancando; después
+> comienza la supervisión cada 2000 ms.
+>
+> ⚙️ En cada ciclo se leen temperatura, luz y aceleración Z. Las tres condiciones
+> se evalúan por separado; si alguna se cumple, `estado` pasa a `1`, P0 se activa
+> y la pantalla termina mostrando `No`. Los iconos de cada condición se
+> reemplazan por ese icono general de alerta. Si ninguna se cumple, P0 se apaga
+> y la pantalla se limpia. El JSON solo indica si hay alerta (`alert: 1`), no
+> cuál sensor la causó.
+
 ![Ciclo de funcionamiento del programa](../assets/diagrams/06-ciclo-programa.svg)
 
 ### Umbrales y respuestas
