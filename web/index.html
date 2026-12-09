@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es" data-theme="queseria">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:," />
+    <meta
+      name="description"
+      content="Documentación y recursos del proyecto de digitalización de una quesería artesanal en Zamora."
+    />
+    <meta name="theme-color" content="#f2ead8" />
+    <title>Digitalización de una quesería artesanal</title>
+    <script>
+      try {
+        const theme = sessionStorage.getItem('queseria-theme')
+        if (theme === 'dracula' || theme === 'queseria') {
+          document.documentElement.dataset.theme = theme
+        }
+      } catch {
+        // The default theme remains available when session storage is disabled.
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <main>
+        <h1>Digitalización de una quesería artesanal</h1>
+        <p>Proyecto de Industria 4.0 e IoT de la Quesería Artesanal Montes de Zamora S.L.</p>
+        <a href="https://github.com/VarasKentaki/digitalizacion-ut1-pareja04/blob/master/README.md">
+          Consultar el README original
+        </a>
+      </main>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

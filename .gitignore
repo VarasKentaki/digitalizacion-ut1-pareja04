@@ -10,3 +10,20 @@ _site
 *.tgz
 .header.json
 .simstate.json
+
+# Archivos generados por Vite
+web/dist/
+
+# Contenido sincronizado automáticamente desde el repositorio
+web/public/content/
+web/public/content-manifest.json
+
+# Cachés y resultados de pruebas
+coverage/
+*.tsbuildinfo
+
+# Datos locales de herramientas de IA
+.atl/
+
+# Metadatos locales de herramientas de diseño
+.hallmark/
