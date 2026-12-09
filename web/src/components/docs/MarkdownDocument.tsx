@@ -1,0 +1,148 @@
+import { useCallback, useMemo, useState } from 'react'
+import type { MouseEvent } from 'react'
+import ReactMarkdown from 'react-markdown'
+import type { Components } from 'react-markdown'
+import rehypeHighlight from 'rehype-highlight'
+import rehypeRaw from 'rehype-raw'
+import rehypeSlug from 'rehype-slug'
+import rehypeSanitize from 'rehype-sanitize'
+import remarkGfm from 'remark-gfm'
+import GithubSlugger from 'github-slugger'
+import { useNavigate } from 'react-router-dom'
+import { useContent } from '../../contexts/useContent'
+import { useTheme } from '../../contexts/useTheme'
+import { publicUrl } from '../../services/contentRepository'
+import type { UnitEntry } from '../../types/content'
+import MermaidDiagram from './MermaidDiagram'
+
+interface MarkdownDocumentProps {
+  content: string
+  documentPath: string
+}
+
+interface Heading {
+  depth: number
+  text: string
+  id: string
+}
+
+function extractHeadings(markdown: string): Heading[] {
+  const slugger = new GithubSlugger()
+  return markdown
+    .split('\n')
+    .flatMap((line) => {
+      const match = /^(#{1,3})\s+(.+?)\s*#*\s*$/.exec(line)
+      if (!match) return []
+      const hashes = match[1]
+      const heading = match[2]
+      if (!hashes || !heading) return []
+      const text = heading.replace(/`([^`]+)`/g, '$1').replace(/[*_~]/g, '')
+      return [{ depth: hashes.length, text, id: slugger.slug(text) }]
+    })
+}
+
+function mapDocumentId(path: string, units: UnitEntry[]): string | null {
+  const normalizedPath = decodeURIComponent(path).replace(/^\/+/, '')
+  const unit = units.find((entry) => entry.readmeUrl.replace(/^content\//, '') === normalizedPath)
+  if (unit) return unit.id
+  return normalizedPath === 'README.md' ? 'proyecto' : null
+}
+
+export default function MarkdownDocument({ content, documentPath }: MarkdownDocumentProps) {
+  const navigate = useNavigate()
+  const { manifest } = useContent()
+  const { theme } = useTheme()
+  const [mermaidFailureTheme, setMermaidFailureTheme] = useState<string | null>(null)
+  const mermaidAllowed = mermaidFailureTheme !== theme
+  const headings = useMemo(() => extractHeadings(content), [content])
+  const documentUrl = useMemo(
+    () => new URL(publicUrl(`content/${documentPath}`), window.location.origin),
+    [documentPath],
+  )
+
+  const resolveSource = useCallback((source?: string): string | undefined => {
+    if (!source || /^(?:[a-z]+:)?\/\//i.test(source) || source.startsWith('data:')) return source
+    try {
+      return new URL(source, documentUrl).href
+    } catch {
+      return source
+    }
+  }, [documentUrl])
+
+  const handleLink = useCallback((event: MouseEvent<HTMLAnchorElement>, href?: string) => {
+    if (!href) return
+    if (href.startsWith('#')) {
+      event.preventDefault()
+      const target = document.getElementById(decodeURIComponent(href.slice(1)))
+      target?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      return
+    }
+    if (!manifest || /^(?:[a-z]+:)?\/\//i.test(href) || href.startsWith('mailto:') || href.startsWith('tel:')) return
+
+    try {
+      const resolved = new URL(href, documentUrl)
+      const contentPrefix = new URL(publicUrl('content/'), window.location.origin).pathname
+      if (!resolved.pathname.startsWith(contentPrefix) || !/\.md$/i.test(resolved.pathname)) return
+      const relativePath = resolved.pathname.slice(contentPrefix.length)
+      const targetId = mapDocumentId(relativePath, manifest.units)
+      if (!targetId) return
+      event.preventDefault()
+      navigate(`/docs/${targetId}${resolved.hash}`)
+    } catch {
+      return
+    }
+  }, [documentUrl, manifest, navigate])
+
+  const handleMermaidError = useCallback(() => setMermaidFailureTheme(theme), [theme])
+  const components: Components = {
+    a: ({ href, children, ...props }) => (
+      <a href={href} {...props} onClick={(event) => handleLink(event, href)}>
+        {children}
+      </a>
+    ),
+    img: ({ src, alt, ...props }) => (
+      <img src={resolveSource(src)} alt={alt ?? ''} loading="lazy" {...props} />
+    ),
+    code: ({ className, children, ...props }) => {
+      if (className?.includes('language-mermaid')) {
+        return mermaidAllowed
+          ? <MermaidDiagram chart={String(children).replace(/\n$/, '')} onError={handleMermaidError} />
+          : <pre className="mermaid-fallback"><code>{children}</code></pre>
+      }
+      return <code className={className} {...props}>{children}</code>
+    },
+    pre: ({ children }) => <pre className="markdown-code">{children}</pre>,
+  }
+
+  return (
+    <div className="document-layout">
+      <article className="markdown-body">
+        <ReactMarkdown
+          remarkPlugins={[remarkGfm]}
+          rehypePlugins={[rehypeRaw, rehypeSanitize, rehypeSlug, rehypeHighlight]}
+          components={components}
+        >
+          {content}
+        </ReactMarkdown>
+      </article>
+      <aside className="document-toc" aria-label="Contenido del documento">
+        <h2>En esta página</h2>
+        <nav>
+          {headings.map((heading) => (
+            <a
+              className={`document-toc__item document-toc__item--depth-${heading.depth}`}
+              href={`#${heading.id}`}
+              key={`${heading.id}-${heading.depth}`}
+              onClick={(event) => handleLink(event, `#${heading.id}`)}
+            >
+              {heading.text}
+            </a>
+          ))}
+        </nav>
+        <a className="document-toc__source" href={documentUrl.href} target="_blank" rel="noreferrer">
+          Documento sincronizado
+        </a>
+      </aside>
+    </div>
+  )
+}

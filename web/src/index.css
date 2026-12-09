@@ -1,0 +1,10 @@
+/* Hallmark · shape: Index-First · genre: editorial · theme: Vellum, deal 1/3 · job: try · draw: not used
+ * hero: Banner · nav: masthead · footer: colophon · imagery: project diagrams · signature: existing project evolution diagram · vellum: parchment with Dracula dark parity
+ * axes: light/blackletter/rust · posture: committed · contrast: verified in both themes · modes: light+dark · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: hierarchy, lead with the actual project flow rather than a generic dashboard */
+@import url('./tokens.css');
+@import url('./base.css');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
