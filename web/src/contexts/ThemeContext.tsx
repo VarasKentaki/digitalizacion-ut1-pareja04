@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { PropsWithChildren } from 'react'
 import type { AppTheme } from '../types/content'
-import { ThemeContext } from './themeContext'
+import { ThemeContext } from './themeContextValue'
 
 const storageKey = 'queseria-theme'
 

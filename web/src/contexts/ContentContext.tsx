@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { PropsWithChildren } from 'react'
 import { fetchContentManifest } from '../services/contentRepository'
-import type { ContentState } from './contentContext'
-import { ContentContext } from './contentContext'
+import type { ContentState } from './contentContextValue'
+import { ContentContext } from './contentContextValue'
 
 export function ContentProvider({ children }: PropsWithChildren) {
   const [state, setState] = useState<ContentState>({

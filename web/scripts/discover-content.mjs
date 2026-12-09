@@ -94,14 +94,16 @@ async function copyFile(relativePath) {
     ? await inspectStl(sourcePath, relativePath)
     : undefined
 
+  const portablePath = relativePath.split(path.sep).join('/')
+
   return {
-    id: relativePath,
-    name: path.basename(relativePath),
-    path: `content/${relativePath.split(path.sep).join('/')}`,
-    category: categoryFor(relativePath),
-    extension: path.extname(relativePath).slice(1).toLowerCase(),
+    id: portablePath,
+    name: path.basename(portablePath),
+    path: `content/${portablePath}`,
+    category: categoryFor(portablePath),
+    extension: path.extname(portablePath).slice(1).toLowerCase(),
     size: info.size,
-    sourceUrl: githubFileUrl(relativePath),
+    sourceUrl: githubFileUrl(portablePath),
     ...(model ? { model } : {}),
   }
 }

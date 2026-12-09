@@ -1,5 +1,5 @@
 import { useContext } from 'react'
-import { ContentContext } from './contentContext'
+import { ContentContext } from './contentContextValue'
 
 export function useContent() {
   const context = useContext(ContentContext)
