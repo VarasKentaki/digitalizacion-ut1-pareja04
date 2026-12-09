@@ -16,6 +16,18 @@ const unit = {
   folderUrl: 'https://github.com/VarasKentaki/digitalizacion-ut1-pareja04/tree/master/ut1-it-ot',
 }
 
+const futureUnit = {
+  id: 'ut10-analisis-final',
+  number: 10,
+  title: 'Unidad futura de análisis',
+  description: 'Documentación añadida en una carpeta UT posterior.',
+  order: 10,
+  readme: 'ut10-analisis-final/README.md',
+  readmeUrl: 'content/ut10-analisis-final/README.md',
+  sourceUrl: 'https://github.com/VarasKentaki/digitalizacion-ut1-pareja04/blob/master/ut10-analisis-final/README.md',
+  folderUrl: 'https://github.com/VarasKentaki/digitalizacion-ut1-pareja04/tree/master/ut10-analisis-final',
+}
+
 const manifest: ContentManifest = {
   schemaVersion: 1,
   repositoryUrl: 'https://github.com/VarasKentaki/digitalizacion-ut1-pareja04',
@@ -25,7 +37,7 @@ const manifest: ContentManifest = {
     path: 'content/README.md',
     sourceUrl: 'https://github.com/VarasKentaki/digitalizacion-ut1-pareja04/blob/master/README.md',
   },
-  units: [unit],
+  units: [unit, futureUnit],
   resources: [{
     id: 'main.ts',
     name: 'main.ts',
@@ -115,5 +127,16 @@ describe('application navigation', () => {
       'href',
       'https://canva.link/8lub0fvlmt75bd2',
     )
+  })
+
+  it('links every discovered unit from the homepage to its document and source folder', async () => {
+    render(<App />)
+
+    expect(await screen.findByRole('link', {
+      name: 'Abrir documentación de UT10: Unidad futura de análisis',
+    })).toHaveAttribute('href', '#/docs/ut10-analisis-final')
+    expect(screen.getByRole('link', {
+      name: 'Abrir carpeta original de UT10: Unidad futura de análisis',
+    })).toHaveAttribute('href', futureUnit.folderUrl)
   })
 })
