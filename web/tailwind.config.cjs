@@ -36,4 +36,5 @@ module.exports = {
     darkTheme: 'dracula',
     logs: false,
   },
+  plugins: [require('daisyui')],
 }

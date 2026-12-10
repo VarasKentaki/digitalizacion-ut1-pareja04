@@ -1,4 +1,4 @@
-import { ArrowDownRight, ArrowUpRight, ExternalLink, FileCode2 } from 'lucide-react'
+import { ArrowDownRight, ArrowUpRight, BookOpen, ExternalLink, FileCode2 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useContent } from '../../contexts/useContent'
 import { publicUrl } from '../../services/contentRepository'
@@ -75,14 +75,16 @@ export default function HomePage() {
               movimientos anómalos, reduciendo el riesgo de deterioro de los lotes.
             </p>
           </div>
-          <table className="facts-table">
-            <tbody>
-              <tr><th scope="row">Empresa</th><td>Quesería Artesanal Montes de Zamora S.L.</td></tr>
-              <tr><th scope="row">Ubicación</th><td>Fuentesaúco y Toro, Zamora, Castilla y León</td></tr>
-              <tr><th scope="row">Entorno OT</th><td>Cámara de maduración y curado de queso</td></tr>
-              <tr><th scope="row">Tecnologías</th><td>Industria 4.0, IoT y Edge Computing</td></tr>
-            </tbody>
-          </table>
+          <div className="table-scroll">
+            <table className="facts-table">
+              <tbody>
+                <tr><th scope="row">Empresa</th><td>Quesería Artesanal Montes de Zamora S.L.</td></tr>
+                <tr><th scope="row">Ubicación</th><td>Fuentesaúco y Toro, Zamora, Castilla y León</td></tr>
+                <tr><th scope="row">Entorno OT</th><td>Cámara de maduración y curado de queso</td></tr>
+                <tr><th scope="row">Tecnologías</th><td>Industria 4.0, IoT y Edge Computing</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </section>
 
@@ -94,32 +96,34 @@ export default function HomePage() {
             el aviso general; las lecturas salen por serie como una línea JSON.
           </p>
         </div>
-        <table className="sensor-table">
-          <thead>
-            <tr>
-              <th scope="col">Señal</th>
-              <th scope="col">Condición inicial</th>
-              <th scope="col">Respuesta descrita</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Temperatura</td>
-              <td>Límite: 12 °C; alerta al superarlo</td>
-              <td>Icono, sonido e indicador P0</td>
-            </tr>
-            <tr>
-              <td>Luz</td>
-              <td>Lectura superior a 50</td>
-              <td>Posible apertura o entrada de luz</td>
-            </tr>
-            <tr>
-              <td>Aceleración Z</td>
-              <td>Más de 1500 mg o menos de −1500 mg</td>
-              <td>Movimiento o golpe anómalo</td>
-            </tr>
-          </tbody>
-        </table>
+        <div className="table-scroll">
+          <table className="sensor-table">
+            <thead>
+              <tr>
+                <th scope="col">Señal</th>
+                <th scope="col">Condición inicial</th>
+                <th scope="col">Respuesta descrita</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Temperatura</td>
+                <td>Límite: 12 °C; alerta al superarlo</td>
+                <td>Icono, sonido e indicador P0</td>
+              </tr>
+              <tr>
+                <td>Luz</td>
+                <td>Lectura superior a 50</td>
+                <td>Posible apertura o entrada de luz</td>
+              </tr>
+              <tr>
+                <td>Aceleración Z</td>
+                <td>Más de 1500 mg o menos de −1500 mg</td>
+                <td>Movimiento o golpe anómalo</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
         <p className="note-line">
           El umbral de luz es provisional y debe calibrarse con mediciones reales de la cámara.
           El ciclo de supervisión se repite cada 2000 ms.
@@ -156,20 +160,45 @@ export default function HomePage() {
           <h2 id="roadmap-heading">Una evolución documentada.</h2>
           <p>El trabajo se organiza por unidades, desde el análisis de planta hasta la mejora web futura.</p>
         </div>
-        <table className="phase-table timeline-table">
-          <thead>
-            <tr><th scope="col">Fase</th><th scope="col">Enfoque</th><th scope="col">Estado</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>UT1</td><td>Análisis de la empresa, entorno OT y problema de conservación.</td><td>Documentada</td></tr>
-            <tr><td>UT2</td><td>Supervisión con micro:bit v2, alertas locales y comunicación serie.</td><td>Prototipo funcional</td></tr>
-            <tr><td>UT3</td><td>Recepción, almacenamiento, gráficas y notificaciones web.</td><td>Mejora futura</td></tr>
-          </tbody>
-        </table>
-        <div className="hero-actions">
-          <Link className="text-link" to="/docs/ut1-it-ot">Abrir documentación UT1</Link>
-          <Link className="text-link" to="/docs/ut2-thd-microbit">Abrir documentación UT2</Link>
+        <div className="table-scroll">
+          <table className="phase-table timeline-table">
+            <thead>
+              <tr><th scope="col">Fase</th><th scope="col">Enfoque</th><th scope="col">Estado</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>UT1</td><td>Análisis de la empresa, entorno OT y problema de conservación.</td><td>Documentada</td></tr>
+              <tr><td>UT2</td><td>Supervisión con micro:bit v2, alertas locales y comunicación serie.</td><td>Prototipo funcional</td></tr>
+              <tr><td>UT3</td><td>Recepción, almacenamiento, gráficas y notificaciones web.</td><td>Mejora futura</td></tr>
+            </tbody>
+          </table>
         </div>
+        <nav className="unit-catalog-grid" aria-label="Unidades documentadas">
+          {manifest?.units.map((unit) => (
+            <article className="unit-catalog-entry" key={unit.id}>
+              <Link
+                className="unit-catalog-entry__document"
+                to={`/docs/${unit.id}`}
+                aria-label={`Abrir documentación de UT${unit.number}: ${unit.title}`}
+              >
+                <span className="unit-catalog-entry__number">UT{unit.number}</span>
+                <span className="unit-catalog-entry__copy">
+                  <strong>{unit.title}</strong>
+                  <span>{unit.description}</span>
+                </span>
+                <BookOpen size={18} aria-hidden="true" />
+              </Link>
+              <a
+                className="unit-catalog-entry__source btn btn-ghost"
+                href={unit.folderUrl}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`Abrir carpeta original de UT${unit.number}: ${unit.title}`}
+              >
+                Carpeta original <ExternalLink size={14} aria-hidden="true" />
+              </a>
+            </article>
+          ))}
+        </nav>
       </section>
 
       <section className="content-section setup-layout setup-band" aria-labelledby="setup-heading">

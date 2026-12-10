@@ -21,6 +21,19 @@ web/public/content-manifest.json
 # Cachés y resultados de pruebas
 coverage/
 *.tsbuildinfo
+*.log
+*.local
+
+# Configuración local del editor y del sistema operativo
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Variables de entorno locales
+.env
+.env.*
+!.env.example
 
 # Datos locales de herramientas de IA
 .atl/
