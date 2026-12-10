@@ -78,7 +78,9 @@ describe('application navigation', () => {
     const user = userEvent.setup()
     render(<App />)
 
-    await user.click(await screen.findByRole('link', { name: 'Documentación' }))
+    const docsLink = await screen.findByRole('link', { name: 'Documentación' })
+    expect(docsLink).toHaveAttribute('href', '#/docs')
+    await user.click(docsLink)
     expect(await screen.findByRole('heading', { name: 'Documentación del proyecto.' })).toBeInTheDocument()
 
     await user.type(screen.getByRole('searchbox', { name: 'Buscar documentos' }), 'manifiesto')
@@ -110,6 +112,17 @@ describe('application navigation', () => {
     const downloadLink = await screen.findByRole('link', { name: /Descargar/ })
     expect(downloadLink.getAttribute('href')).toMatch(/\/content\/main\.ts$/)
     expect(downloadLink).toHaveAttribute('download', 'main.ts')
+  })
+
+  it('navigates from the header to the 3D viewer route', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+
+    const viewerLink = await screen.findByRole('link', { name: 'Laboratorio 3D' })
+    expect(viewerLink).toHaveAttribute('href', '#/lab')
+    await user.click(viewerLink)
+
+    expect(await screen.findByRole('heading', { name: 'Modelos originales.' })).toBeInTheDocument()
   })
 
   it('keeps the original README facts and references represented on the homepage', async () => {
