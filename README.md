@@ -76,6 +76,9 @@ localmente y activa una respuesta inmediata cuando detecta una anomalía.
 El ciclo se ejecuta cada **2000 ms**. El umbral de luz es provisional y debe
 calibrarse con mediciones reales de la cámara.
 
+###Diagrama de todo el proyecto UT1-UT2
+[![Architecture diagram](https://gitdiagram.com/diagram-badge.svg)](https://gitdiagram.com/varaskentaki/digitalizacion-ut1-pareja04?utm_source=readme&utm_medium=badge)
+
 ## 🧩 Recursos
 
 | Recurso | Descripción |
