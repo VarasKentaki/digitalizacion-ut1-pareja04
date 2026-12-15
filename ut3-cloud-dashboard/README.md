@@ -4,13 +4,6 @@ Aplicación web de la práctica **UT3 (RA3: Sistemas cloud)** para **Quesería A
 
 ![Mapa de capas UT3: Mist, Edge, Fog y Cloud](../assets/diagrams/07-arquitectura-capas-ut3.svg)
 
-```mermaid
-flowchart LR
-  A[Mist: Sensores Micro:bit] --> B[Edge: Micro:bit v2 JSON cada 2 s]
-  B -->|USB serie 115200 bps| C[Fog: Navegador Web Serial + Chart.js]
-  C -->|HTTPS POST /rest/v1/telemetria| D[Cloud: Supabase PostgreSQL + RLS]
-```
-
 ## Archivos del proyecto
 
 | Archivo | Función |

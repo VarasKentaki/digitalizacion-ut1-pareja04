@@ -15,94 +15,95 @@
   <text x="60" y="90" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="28" font-weight="700" fill="#18232E">Mapa de capas del sistema: Mist, Edge, Fog y Cloud</text>
   <text x="60" y="118" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" fill="#64717D">Recorrido de la telemetría ambiental desde la cámara de maduración hasta la nube</text>
 
-  <!-- Arrows between layers -->
-  <path d="M380 315H435" fill="none" stroke="#7D8C99" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrow)"/>
-  <path d="M760 315H825" fill="none" stroke="#7D8C99" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrow)"/>
-  <path d="M1150 315H1215" fill="none" stroke="#7D8C99" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrow)"/>
+  <!-- Arrows between 300px cards with 95px gaps -->
+  <!-- Card 1: 60..360 | Gap: 360..455 | Card 2: 455..755 | Gap: 755..850 | Card 3: 850..1150 | Gap: 1150..1245 | Card 4: 1245..1545 -->
+  <path d="M360 315H449" fill="none" stroke="#7D8C99" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrow)"/>
+  <path d="M755 315H844" fill="none" stroke="#7D8C99" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrow)"/>
+  <path d="M1150 315H1239" fill="none" stroke="#7D8C99" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrow)"/>
 
-  <rect x="752" y="280" width="80" height="22" rx="11" fill="#FFFFFF" stroke="#D5DCE2"/>
-  <text x="792" y="295" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" fill="#52606D">USB 115200</text>
+  <rect x="762" y="274" width="80" height="24" rx="12" fill="#FFFFFF" stroke="#D5DCE2"/>
+  <text x="802" y="290" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" fill="#52606D">USB 115200</text>
 
-  <rect x="1142" y="280" width="80" height="22" rx="11" fill="#FFFFFF" stroke="#D5DCE2"/>
-  <text x="1182" y="295" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" fill="#52606D">HTTPS POST</text>
+  <rect x="1157" y="274" width="80" height="24" rx="12" fill="#FFFFFF" stroke="#D5DCE2"/>
+  <text x="1197" y="290" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" fill="#52606D">HTTPS POST</text>
 
   <!-- Capa 1: MIST -->
   <g filter="url(#shadow)">
-    <rect x="60" y="165" width="320" height="300" rx="22" fill="#FFFFFF" stroke="#8B5E3C" stroke-width="1.5"/>
+    <rect x="60" y="165" width="300" height="300" rx="22" fill="#FFFFFF" stroke="#8B5E3C" stroke-width="1.5"/>
     <rect x="60" y="165" width="7" height="300" rx="3.5" fill="#8B5E3C"/>
   </g>
-  <g transform="translate(88 192)">
+  <g transform="translate(84 192)">
     <rect width="50" height="50" rx="14" fill="#8B5E3C" fill-opacity="0.12"/>
     <path d="M21 13v16a6 6 0 1 0 8 0V13a4 4 0 0 0-8 0zM25 19v13" stroke="#8B5E3C" stroke-width="2" fill="none" stroke-linecap="round"/>
   </g>
-  <text x="152" y="212" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="1.2" fill="#8B5E3C">CAPA 1 · MIST</text>
-  <text x="152" y="236" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="700" fill="#18232E">Sensores físicos</text>
-  <text x="88" y="280" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" fill="#18232E">Dispositivo:</text>
-  <text x="88" y="302" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13.5" fill="#52606D">Sensores integrados en la placa</text>
-  <text x="88" y="340" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" fill="#18232E">Qué hace:</text>
-  <text x="88" y="364" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13.5" fill="#52606D">• Termistor: temperatura (°C)</text>
-  <text x="88" y="388" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13.5" fill="#52606D">• Matriz LED: nivel de luz (0–255)</text>
-  <text x="88" y="412" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13.5" fill="#52606D">• Acelerómetro: eje Z (mg)</text>
+  <text x="148" y="212" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="1.2" fill="#8B5E3C">CAPA 1 · MIST</text>
+  <text x="148" y="236" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" fill="#18232E">Sensores físicos</text>
+  <text x="84" y="280" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" fill="#18232E">Dispositivo:</text>
+  <text x="84" y="302" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" fill="#52606D">Sensores integrados en la placa</text>
+  <text x="84" y="340" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" fill="#18232E">Qué hace:</text>
+  <text x="84" y="364" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" fill="#52606D">• Termistor: temperatura (°C)</text>
+  <text x="84" y="388" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" fill="#52606D">• Matriz LED: nivel de luz (0–255)</text>
+  <text x="84" y="412" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" fill="#52606D">• Acelerómetro: eje Z (mg)</text>
 
   <!-- Capa 2: EDGE -->
   <g filter="url(#shadow)">
-    <rect x="440" y="165" width="320" height="300" rx="22" fill="#FFFFFF" stroke="#2876A5" stroke-width="1.5"/>
-    <rect x="440" y="165" width="7" height="300" rx="3.5" fill="#2876A5"/>
+    <rect x="455" y="165" width="300" height="300" rx="22" fill="#FFFFFF" stroke="#2876A5" stroke-width="1.5"/>
+    <rect x="455" y="165" width="7" height="300" rx="3.5" fill="#2876A5"/>
   </g>
-  <g transform="translate(468 192)">
+  <g transform="translate(479 192)">
     <rect width="50" height="50" rx="14" fill="#2876A5" fill-opacity="0.12"/>
     <rect x="14" y="14" width="22" height="22" rx="4" stroke="#2876A5" stroke-width="2" fill="none"/>
     <circle cx="25" cy="25" r="4" stroke="#2876A5" stroke-width="2" fill="none"/>
   </g>
-  <text x="532" y="212" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="1.2" fill="#2876A5">CAPA 2 · EDGE</text>
-  <text x="532" y="236" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="700" fill="#18232E">BBC Micro:bit v2</text>
-  <text x="468" y="280" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" fill="#18232E">Dispositivo:</text>
-  <text x="468" y="302" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13.5" fill="#52606D">Microcontrolador en la cámara OT</text>
-  <text x="468" y="340" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" fill="#18232E">Qué hace:</text>
-  <text x="468" y="364" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13.5" fill="#52606D">• Lee sensores cada 2000 ms</text>
-  <text x="468" y="388" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13.5" fill="#52606D">• Evalúa umbrales y activa P0/LED</text>
-  <text x="468" y="412" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13.5" fill="#52606D">• Emite trama JSON por serie</text>
+  <text x="543" y="212" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="1.2" fill="#2876A5">CAPA 2 · EDGE</text>
+  <text x="543" y="236" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" fill="#18232E">BBC Micro:bit v2</text>
+  <text x="479" y="280" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" fill="#18232E">Dispositivo:</text>
+  <text x="479" y="302" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" fill="#52606D">Microcontrolador en la cámara OT</text>
+  <text x="479" y="340" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" fill="#18232E">Qué hace:</text>
+  <text x="479" y="364" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" fill="#52606D">• Lee sensores cada 2000 ms</text>
+  <text x="479" y="388" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" fill="#52606D">• Evalúa umbrales y activa P0/LED</text>
+  <text x="479" y="412" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" fill="#52606D">• Emite trama JSON por serie</text>
 
   <!-- Capa 3: FOG -->
   <g filter="url(#shadow)">
-    <rect x="830" y="165" width="320" height="300" rx="22" fill="#FFFFFF" stroke="#7255A6" stroke-width="1.5"/>
-    <rect x="830" y="165" width="7" height="300" rx="3.5" fill="#7255A6"/>
+    <rect x="850" y="165" width="300" height="300" rx="22" fill="#FFFFFF" stroke="#7255A6" stroke-width="1.5"/>
+    <rect x="850" y="165" width="7" height="300" rx="3.5" fill="#7255A6"/>
   </g>
-  <g transform="translate(858 192)">
+  <g transform="translate(874 192)">
     <rect width="50" height="50" rx="14" fill="#7255A6" fill-opacity="0.12"/>
     <rect x="10" y="13" width="30" height="20" rx="3" stroke="#7255A6" stroke-width="2" fill="none"/>
     <path d="M19 38h12M25 33v5" stroke="#7255A6" stroke-width="2" stroke-linecap="round"/>
   </g>
-  <text x="922" y="212" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="1.2" fill="#7255A6">CAPA 3 · FOG</text>
-  <text x="922" y="236" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="700" fill="#18232E">PC + Dashboard Web</text>
-  <text x="858" y="280" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" fill="#18232E">Dispositivo:</text>
-  <text x="858" y="302" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13.5" fill="#52606D">Navegador (Chrome/Edge) local</text>
-  <text x="858" y="340" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" fill="#18232E">Qué hace:</text>
-  <text x="858" y="364" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13.5" fill="#52606D">• Lee USB con Web Serial API</text>
-  <text x="858" y="388" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13.5" fill="#52606D">• Valida formato y pinta Chart.js</text>
-  <text x="858" y="412" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13.5" fill="#52606D">• Envía registros con Fetch API</text>
+  <text x="938" y="212" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="1.2" fill="#7255A6">CAPA 3 · FOG</text>
+  <text x="938" y="236" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" fill="#18232E">PC + Dashboard Web</text>
+  <text x="874" y="280" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" fill="#18232E">Dispositivo:</text>
+  <text x="874" y="302" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" fill="#52606D">Navegador (Chrome/Edge) local</text>
+  <text x="874" y="340" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" fill="#18232E">Qué hace:</text>
+  <text x="874" y="364" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" fill="#52606D">• Lee USB con Web Serial API</text>
+  <text x="874" y="388" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" fill="#52606D">• Valida formato y pinta Chart.js</text>
+  <text x="874" y="412" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" fill="#52606D">• Envía registros con Fetch API</text>
 
   <!-- Capa 4: CLOUD -->
   <g filter="url(#shadow)">
-    <rect x="1220" y="165" width="320" height="300" rx="22" fill="#FFFFFF" stroke="#3B8C68" stroke-width="1.5"/>
-    <rect x="1220" y="165" width="7" height="300" rx="3.5" fill="#3B8C68"/>
+    <rect x="1245" y="165" width="300" height="300" rx="22" fill="#FFFFFF" stroke="#3B8C68" stroke-width="1.5"/>
+    <rect x="1245" y="165" width="7" height="300" rx="3.5" fill="#3B8C68"/>
   </g>
-  <g transform="translate(1248 192)">
+  <g transform="translate(1269 192)">
     <rect width="50" height="50" rx="14" fill="#3B8C68" fill-opacity="0.12"/>
     <path d="M17 34h17a6 6 0 0 0 1-11.9A8 8 0 0 0 19.5 20 5.5 5.5 0 0 0 17 34z" stroke="#3B8C68" stroke-width="2" fill="none" stroke-linejoin="round"/>
   </g>
-  <text x="1312" y="212" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="1.2" fill="#3B8C68">CAPA 4 · CLOUD</text>
-  <text x="1312" y="236" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="700" fill="#18232E">Supabase (UE)</text>
-  <text x="1248" y="280" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" fill="#18232E">Servicio BaaS:</text>
-  <text x="1248" y="302" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13.5" fill="#52606D">Nube pública en región europea</text>
-  <text x="1248" y="340" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" fill="#18232E">Qué hace:</text>
-  <text x="1248" y="364" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13.5" fill="#52606D">• API REST /rest/v1/telemetria</text>
-  <text x="1248" y="388" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13.5" fill="#52606D">• Añade created_at en servidor</text>
-  <text x="1248" y="412" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13.5" fill="#52606D">• Persiste en PostgreSQL con RLS</text>
+  <text x="1333" y="212" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="1.2" fill="#3B8C68">CAPA 4 · CLOUD</text>
+  <text x="1333" y="236" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" fill="#18232E">Supabase (UE)</text>
+  <text x="1269" y="280" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" fill="#18232E">Servicio BaaS:</text>
+  <text x="1269" y="302" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" fill="#52606D">Nube pública en región europea</text>
+  <text x="1269" y="340" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" fill="#18232E">Qué hace:</text>
+  <text x="1269" y="364" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" fill="#52606D">• API REST /rest/v1/telemetria</text>
+  <text x="1269" y="388" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" fill="#52606D">• Añade created_at en servidor</text>
+  <text x="1269" y="412" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" fill="#52606D">• Persiste en PostgreSQL con RLS</text>
 
   <!-- Cloud functions footer strip -->
   <g filter="url(#shadow)">
-    <rect x="60" y="510" width="1480" height="150" rx="22" fill="#FFFFFF" stroke="#D5DCE2" stroke-width="1.5"/>
+    <rect x="60" y="510" width="1485" height="150" rx="22" fill="#FFFFFF" stroke="#D5DCE2" stroke-width="1.5"/>
   </g>
   <text x="92" y="548" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="1.2" fill="#3B8C68">FUNCIONES DE LA NUBE UTILIZADAS</text>
 
