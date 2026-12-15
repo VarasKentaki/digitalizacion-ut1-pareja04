@@ -29,14 +29,23 @@ coverage/
 .idea/
 .DS_Store
 Thumbs.db
+desktop.ini
 
-# Variables de entorno locales
+# Variables de entorno y configuración local
 .env
 .env.*
 !.env.example
+ut3-cloud-dashboard/config.js
 
 # Datos locales de herramientas de IA
 .atl/
+.gemini/
+.claude/
+.cursor/
+.codex/
+.opencode/
+.codegraph/
+odd/
 
 # Metadatos locales de herramientas de diseño
 .hallmark/
