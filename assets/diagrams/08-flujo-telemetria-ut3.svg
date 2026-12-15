@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="620" viewBox="0 0 1600 620" role="img" aria-labelledby="title desc">
+  <title id="title">Flujo de telemetría y esquema de datos UT3</title>
+  <desc id="desc">Validación de trama JSON, visualización en Chart.js y almacenamiento en la tabla public.telemetria</desc>
+  <defs>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#243444" flood-opacity="0.10"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 10 5 0 10z" fill="#7D8C99"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 10 5 0 10z" fill="#C94B4B"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 10 5 0 10z" fill="#3B8C68"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="620" fill="#F7F8FA"/>
+  <text x="60" y="52" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="1.8" fill="#8B5E3C">UT3 · INTEGRACIÓN WEB-CLOUD</text>
+  <text x="60" y="90" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="28" font-weight="700" fill="#18232E">Validación de tramas, gráfica en tiempo real y envío REST</text>
+
+  <!-- Step 1: Entrada -->
+  <g filter="url(#shadow)">
+    <rect x="60" y="150" width="330" height="200" rx="22" fill="#FFFFFF" stroke="#2876A5" stroke-width="1.5"/>
+    <rect x="60" y="150" width="7" height="200" rx="3.5" fill="#2876A5"/>
+  </g>
+  <text x="90" y="190" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" fill="#18232E">1. Recepción (Web Serial)</text>
+  <text x="90" y="218" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" fill="#52606D">Línea cada 2000 ms o modo simulación:</text>
+  <rect x="90" y="236" width="272" height="62" rx="10" fill="#F0F4F8"/>
+  <text x="104" y="262" font-family="Consolas,monospace" font-size="12" fill="#18232E">{"temp":10,"lux":20,</text>
+  <text x="104" y="282" font-family="Consolas,monospace" font-size="12" fill="#18232E">"acc":350,"alert":0}</text>
+
+  <!-- Arrow to Validar -->
+  <path d="M390 250H460" fill="none" stroke="#7D8C99" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- Step 2: Validar -->
+  <g filter="url(#shadow)">
+    <rect x="465" y="150" width="310" height="200" rx="22" fill="#FFFFFF" stroke="#7255A6" stroke-width="1.5"/>
+    <rect x="465" y="150" width="7" height="200" rx="3.5" fill="#7255A6"/>
+  </g>
+  <text x="495" y="190" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" fill="#18232E">2. validarTrama(obj)</text>
+  <text x="495" y="224" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13.5" fill="#52606D">• temp: número finito</text>
+  <text x="495" y="250" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13.5" fill="#52606D">• lux: entero entre 0 y 255</text>
+  <text x="495" y="276" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13.5" fill="#52606D">• acc: entero (mg)</text>
+  <text x="495" y="302" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13.5" fill="#52606D">• alert: exactamente 0 o 1</text>
+
+  <!-- Invalid branch -->
+  <path d="M620 350V430" fill="none" stroke="#C94B4B" stroke-width="2.5" marker-end="url(#arrow-red)"/>
+  <g filter="url(#shadow)">
+    <rect x="465" y="435" width="310" height="100" rx="18" fill="#FFFFFF" stroke="#C94B4B" stroke-width="1.5"/>
+  </g>
+  <text x="495" y="474" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" font-weight="700" fill="#C94B4B">Trama descartada</text>
+  <text x="495" y="500" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" fill="#52606D">Se registra aviso en el log y no se envía.</text>
+
+  <!-- Valid branches -->
+  <path d="M775 210H860" fill="none" stroke="#3B8C68" stroke-width="2.5" marker-end="url(#arrow-green)"/>
+  <path d="M775 290H820V410H860" fill="none" stroke="#3B8C68" stroke-width="2.5" marker-end="url(#arrow-green)"/>
+
+  <!-- Step 3A: Dashboard -->
+  <g filter="url(#shadow)">
+    <rect x="865" y="135" width="320" height="150" rx="22" fill="#FFFFFF" stroke="#7255A6" stroke-width="1.5"/>
+    <rect x="865" y="135" width="7" height="150" rx="3.5" fill="#7255A6"/>
+  </g>
+  <text x="895" y="175" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" fill="#18232E">3A. Dashboard local</text>
+  <text x="895" y="205" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13.5" fill="#52606D">• Actualiza los 4 KPIs y alerta</text>
+  <text x="895" y="230" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13.5" fill="#52606D">• Dibuja Temp y Luz en Chart.js</text>
+  <text x="895" y="255" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13.5" fill="#52606D">• Ventana móvil de 30 puntos</text>
+
+  <!-- Step 3B: Fetch POST -->
+  <g filter="url(#shadow)">
+    <rect x="865" y="330" width="320" height="205" rx="22" fill="#FFFFFF" stroke="#3B8C68" stroke-width="1.5"/>
+    <rect x="865" y="330" width="7" height="205" rx="3.5" fill="#3B8C68"/>
+  </g>
+  <text x="895" y="370" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" fill="#18232E">3B. enviarANube(trama)</text>
+  <text x="895" y="400" font-family="Consolas,monospace" font-size="12.5" fill="#18232E">POST /rest/v1/telemetria</text>
+  <text x="895" y="430" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" fill="#52606D">• apikey: clave pública (anon)</text>
+  <text x="895" y="454" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" fill="#52606D">• Prefer: return=minimal</text>
+  <text x="895" y="478" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" fill="#52606D">• Añade pareja: "pareja04"</text>
+  <text x="895" y="502" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" fill="#52606D">• Controla errores HTTP (!ok)</text>
+
+  <!-- Arrow to Supabase -->
+  <path d="M1185 430H1250" fill="none" stroke="#3B8C68" stroke-width="2.5" marker-end="url(#arrow-green)"/>
+
+  <!-- Step 4: Supabase Table -->
+  <g filter="url(#shadow)">
+    <rect x="1255" y="210" width="285" height="325" rx="22" fill="#FFFFFF" stroke="#3B8C68" stroke-width="1.5"/>
+    <rect x="1255" y="210" width="7" height="325" rx="3.5" fill="#3B8C68"/>
+  </g>
+  <text x="1285" y="250" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" fill="#18232E">4. public.telemetria</text>
+  <text x="1285" y="282" font-family="Consolas,monospace" font-size="12.5" fill="#3B8C68">id         bigint PK</text>
+  <text x="1285" y="308" font-family="Consolas,monospace" font-size="12.5" fill="#3B8C68">created_at timestamptz</text>
+  <text x="1285" y="334" font-family="Consolas,monospace" font-size="12.5" fill="#18232E">pareja     text</text>
+  <text x="1285" y="360" font-family="Consolas,monospace" font-size="12.5" fill="#18232E">temp       real</text>
+  <text x="1285" y="386" font-family="Consolas,monospace" font-size="12.5" fill="#18232E">lux        smallint</text>
+  <text x="1285" y="412" font-family="Consolas,monospace" font-size="12.5" fill="#18232E">acc        integer</text>
+  <text x="1285" y="438" font-family="Consolas,monospace" font-size="12.5" fill="#18232E">alert      smallint</text>
+  <rect x="1285" y="465" width="225" height="44" rx="10" fill="#EAF5EF"/>
+  <text x="1397" y="492" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12.5" font-weight="700" fill="#2A6B4D">RLS activo: INSERT y SELECT</text>
+</svg>

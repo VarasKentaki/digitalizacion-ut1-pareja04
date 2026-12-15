@@ -1,0 +1,22 @@
+* { box-sizing: border-box; }
+body { font-family: Inter, system-ui, -apple-system, Arial, sans-serif; margin: 0; padding: 1.5rem 2rem; background: #f4f6f9; color: #1d2733; line-height: 1.45; }
+header h1 { margin: 0 0 .25rem; color: #1f4e78; font-size: 1.65rem; letter-spacing: -0.01em; }
+header p { margin: 0 0 1.25rem; color: #52606d; }
+.controles { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; margin-bottom: 1.25rem; }
+button { display: inline-flex; align-items: center; gap: .45rem; border: 0; border-radius: 8px; padding: .6rem 1rem; font-size: .95rem; font-weight: 600; cursor: pointer; background: #1f4e78; color: #fff; transition: background .15s ease, opacity .15s ease; }
+button:hover:not(:disabled) { background: #173b5c; }
+button.secundario { background: #dfe6ee; color: #1d2733; }
+button.secundario:hover:not(:disabled) { background: #cfd8e3; }
+button:disabled { opacity: .5; cursor: default; }
+.estado { margin-left: .5rem; font-weight: 600; color: #334155; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+.kpi { background: #fff; border-radius: 10px; padding: 1rem 1.15rem; box-shadow: 0 1px 3px rgba(15,23,42,.08); border: 1px solid #e2e8f0; display: flex; flex-direction: column; gap: .15rem; }
+.kpi .etiqueta { font-size: .82rem; font-weight: 600; color: #64748b; text-transform: uppercase; letter-spacing: .03em; }
+.kpi .valor { font-size: 2rem; font-weight: 700; color: #0f172a; }
+.kpi .unidad { font-size: .8rem; color: #64748b; }
+.kpi.alerta { background: #fde2e1; border-color: #f5b7b5; color: #a4262c; }
+.kpi.alerta .valor, .kpi.alerta .etiqueta, .kpi.alerta .unidad { color: #a4262c; }
+.grafica { background: #fff; border-radius: 10px; padding: 1rem; box-shadow: 0 1px 3px rgba(15,23,42,.08); border: 1px solid #e2e8f0; height: 360px; margin-bottom: 1rem; }
+.nube { background: #fff; border-radius: 10px; padding: 1rem 1.15rem; box-shadow: 0 1px 3px rgba(15,23,42,.08); border: 1px solid #e2e8f0; }
+.nube h2 { margin-top: 0; font-size: 1.05rem; color: #0f172a; }
+#log { background: #18232e; color: #cfe3f7; padding: .85rem; border-radius: 8px; height: 160px; overflow: auto; font-size: .8rem; font-family: Consolas, ui-monospace, monospace; margin: 0; }

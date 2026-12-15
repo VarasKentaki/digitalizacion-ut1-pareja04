@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monitor IoT · UT3 Sistemas cloud</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- Chart.js 4 (copia local, licencia MIT): funciona aunque la red del aula bloquee los CDN -->
+  <script src="lib/chart.umd.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Monitor ambiental IoT</h1>
+    <p id="empresa">PYME: <strong>(edita config.js)</strong> · Pareja: <strong>--</strong></p>
+  </header>
+
+  <section class="controles">
+    <button id="btnConectar">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg>
+      <span>Conectar Micro:bit</span>
+    </button>
+    <button id="btnSimular" class="secundario">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+      <span>Modo simulación</span>
+    </button>
+    <button id="btnDesconectar" class="secundario" disabled>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1"/></svg>
+      <span>Detener</span>
+    </button>
+    <span id="estado" class="estado">Desconectado</span>
+  </section>
+
+  <section class="kpis">
+    <div class="kpi"><span class="etiqueta">Temperatura</span><span id="kpiTemp" class="valor">--</span><span class="unidad">°C</span></div>
+    <div class="kpi"><span class="etiqueta">Nivel de luz</span><span id="kpiLux" class="valor">--</span><span class="unidad">0-255</span></div>
+    <div class="kpi"><span class="etiqueta">Aceleración Z</span><span id="kpiAcc" class="valor">--</span><span class="unidad">mg</span></div>
+    <div class="kpi" id="kpiAlertaCaja"><span class="etiqueta">Alerta</span><span id="kpiAlert" class="valor">--</span><span class="unidad">edge</span></div>
+  </section>
+
+  <section class="grafica">
+    <canvas id="grafica"></canvas>
+  </section>
+
+  <section class="nube">
+    <h2>Envío a la nube</h2>
+    <p>Enviados: <strong id="cntOk">0</strong> · Errores: <strong id="cntError">0</strong></p>
+    <pre id="log"></pre>
+  </section>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
