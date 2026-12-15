@@ -38,6 +38,7 @@ export default function HomePage() {
             <Link className="action-link" to="/docs/proyecto">
               Leer el proyecto <ArrowDownRight size={18} aria-hidden="true" />
             </Link>
+            <Link className="quiet-link" to="/monitor">Monitor UT3</Link>
             <Link className="quiet-link" to="/lab">Ver carcasas 3D</Link>
           </div>
           <p className="hero-meta">Proyecto integrador de Industria 4.0 e IoT, Pareja 04.</p>

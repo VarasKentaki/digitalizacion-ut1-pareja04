@@ -9,6 +9,7 @@ const DocsPage = lazy(() => import('../components/docs/DocsPage'))
 const DownloadsPage = lazy(() => import('../components/downloads/DownloadsPage'))
 const HomePage = lazy(() => import('../components/home/HomePage'))
 const ModelViewer = lazy(() => import('../components/viewer/ModelViewer'))
+const MonitorPage = lazy(() => import('../components/monitor/MonitorPage'))
 
 function ContentUnavailable() {
   const { loading, error } = useContent()
@@ -33,6 +34,7 @@ function AppRoutes() {
           <Route path="/docs/:unitId" element={loading || error ? <ContentUnavailable /> : <DocsPage />} />
           <Route path="/downloads" element={loading || error ? <ContentUnavailable /> : <DownloadsPage />} />
           <Route path="/lab" element={loading || error ? <ContentUnavailable /> : <ModelViewer />} />
+          <Route path="/monitor" element={loading || error ? <ContentUnavailable /> : <MonitorPage />} />
           <Route path="*" element={<div className="page-content docs-message"><h1>Página no encontrada.</h1><Link to="/">Volver al inicio</Link></div>} />
         </Routes>
       </Suspense>

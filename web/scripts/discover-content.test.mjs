@@ -61,7 +61,7 @@ describe('automatic content discovery', () => {
       expect(resources.has(original), original).toBe(true)
     }
 
-    expect(manifest.units.map((unit) => unit.id)).toEqual(['ut1-it-ot', 'ut2-thd-microbit'])
+    expect(manifest.units.map((unit) => unit.id)).toEqual(['ut1-it-ot', 'ut2-thd-microbit', 'ut3-cloud-dashboard'])
     expect(await readFile(path.join(repositoryRoot, 'README.md'), 'utf8')).toContain('Montes de Zamora')
   })
 })

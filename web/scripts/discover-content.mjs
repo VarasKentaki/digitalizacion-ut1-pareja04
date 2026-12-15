@@ -16,9 +16,11 @@ const allowedExtensions = new Set([
   '.blocks',
   '.c',
   '.cpp',
+  '.css',
   '.csv',
   '.gcode',
   '.hex',
+  '.html',
   '.ino',
   '.jpeg',
   '.jpg',
@@ -28,6 +30,7 @@ const allowedExtensions = new Set([
   '.pdf',
   '.png',
   '.py',
+  '.sql',
   '.stl',
   '.svg',
   '.ts',
@@ -171,7 +174,7 @@ async function collectDirectory(relativeDirectory) {
         continue
       }
 
-      if (!entry.isFile() || entry.name === 'unit.json') continue
+      if (!entry.isFile() || entry.name === 'unit.json' || entry.name === 'config.js') continue
       if (!allowedExtensions.has(path.extname(entry.name).toLowerCase())) continue
       collected.push(await copyFile(childRelativePath))
     }

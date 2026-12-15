@@ -1,4 +1,4 @@
-import { BookOpen, Boxes, Download, Moon, Sun } from 'lucide-react'
+import { Activity, BookOpen, Boxes, Download, Moon, Sun } from 'lucide-react'
 import type { PropsWithChildren } from 'react'
 import { NavLink, Link } from 'react-router-dom'
 import { useTheme } from '../../contexts/useTheme'
@@ -45,6 +45,10 @@ export default function SiteShell({ children }: PropsWithChildren) {
             <NavLink to="/lab">
               <Boxes size={16} aria-hidden="true" />
               Laboratorio 3D
+            </NavLink>
+            <NavLink to="/monitor">
+              <Activity size={16} aria-hidden="true" />
+              Monitor UT3
             </NavLink>
             <ThemeToggle />
           </nav>

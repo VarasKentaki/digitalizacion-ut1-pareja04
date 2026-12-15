@@ -1351,7 +1351,6 @@
   text-underline-offset: 0.25em;
 }
 
-
 @media (max-width: 900px) {
   .site-header__inner {
     align-items: flex-start;
@@ -1593,4 +1592,31 @@
     flex-direction: column;
     gap: var(--space-md);
   }
+}
+
+.monitor-page__header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.monitor-page__header p {
+  max-width: 68ch;
+}
+
+.monitor-frame-wrap {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border, #d5dce2);
+  background: #f4f6f9;
+}
+
+.monitor-frame {
+  display: block;
+  width: 100%;
+  min-height: 780px;
+  border: 0;
 }
