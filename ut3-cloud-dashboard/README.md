@@ -4,6 +4,8 @@ Aplicación web para **Quesería Artesanal Montes de Zamora S.L.** que recoge la
 
 ![Arquitectura por capas UT3: Mist, Edge, Fog y Cloud](../assets/diagrams/07-arquitectura-capas-ut3.svg)
 
+[Abrir diagrama interactivo de arquitectura (Archify)](../assets/diagrams/09-arquitectura-interactiva-ut3.html)
+
 ## Puesta en marcha rápida
 
 1. **Ejecución:** abre `ut3-cloud-dashboard/` con Live Server (o `npx serve .`) en **Chrome o Edge** de escritorio, o entra en la pestaña **Monitor UT3** de la web del proyecto.

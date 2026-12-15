@@ -1,5 +1,6 @@
-import { useCallback, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { MouseEvent } from 'react'
+import { ExternalLink, Maximize2, X } from 'lucide-react'
 import ReactMarkdown from 'react-markdown'
 import type { Components } from 'react-markdown'
 import rehypeHighlight from 'rehype-highlight'
@@ -53,7 +54,17 @@ export default function MarkdownDocument({ content, documentPath }: MarkdownDocu
   const { manifest } = useContent()
   const { theme } = useTheme()
   const [mermaidFailureTheme, setMermaidFailureTheme] = useState<string | null>(null)
+  const [lightboxImage, setLightboxImage] = useState<{ src: string; alt: string } | null>(null)
   const mermaidAllowed = mermaidFailureTheme !== theme
+
+  useEffect(() => {
+    if (!lightboxImage) return
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setLightboxImage(null)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [lightboxImage])
   const headings = useMemo(() => extractHeadings(content), [content])
   const documentUrl = useMemo(
     () => new URL(publicUrl(`content/${documentPath}`), window.location.origin),
@@ -129,9 +140,38 @@ export default function MarkdownDocument({ content, documentPath }: MarkdownDocu
         </a>
       )
     },
-    img: ({ src, alt, ...props }) => (
-      <img src={resolveSource(src)} alt={alt ?? ''} loading="lazy" {...props} />
-    ),
+    img: ({ src, alt, ...props }) => {
+      const resolvedSrc = resolveSource(src)
+      const label = alt ?? ''
+      return (
+        <span className="doc-figure">
+          <img
+            src={resolvedSrc}
+            alt={label}
+            loading="lazy"
+            style={{ cursor: resolvedSrc ? 'zoom-in' : undefined }}
+            onClick={() => resolvedSrc && setLightboxImage({ src: resolvedSrc, alt: label })}
+            {...props}
+          />
+          {resolvedSrc ? (
+            <span className="doc-figure__actions">
+              <button
+                type="button"
+                className="doc-figure__btn"
+                onClick={() => setLightboxImage({ src: resolvedSrc, alt: label })}
+              >
+                <Maximize2 size={14} aria-hidden="true" />
+                Ampliar
+              </button>
+              <a className="doc-figure__btn" href={resolvedSrc} target="_blank" rel="noreferrer">
+                <ExternalLink size={14} aria-hidden="true" />
+                Abrir imagen
+              </a>
+            </span>
+          ) : null}
+        </span>
+      )
+    },
     code: ({ className, children, ...props }) => {
       if (className?.includes('language-mermaid')) {
         return mermaidAllowed
@@ -172,6 +212,26 @@ export default function MarkdownDocument({ content, documentPath }: MarkdownDocu
           Documento sincronizado
         </a>
       </aside>
+      {lightboxImage ? (
+        <div
+          className="doc-lightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-label={lightboxImage.alt || 'Vista ampliada del diagrama'}
+          onClick={() => setLightboxImage(null)}
+        >
+          <div className="doc-lightbox__inner" onClick={(event) => event.stopPropagation()}>
+            <button
+              type="button"
+              className="doc-lightbox__close"
+              onClick={() => setLightboxImage(null)}
+            >
+              <X size={16} aria-hidden="true" /> Cerrar
+            </button>
+            <img src={lightboxImage.src} alt={lightboxImage.alt} />
+          </div>
+        </div>
+      ) : null}
     </div>
   )
 }
