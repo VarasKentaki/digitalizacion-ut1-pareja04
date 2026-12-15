@@ -169,7 +169,7 @@ export default function HomePage() {
             <tbody>
               <tr><td>UT1</td><td>Análisis de la empresa, entorno OT y problema de conservación.</td><td>Documentada</td></tr>
               <tr><td>UT2</td><td>Supervisión con micro:bit v2, alertas locales y comunicación serie.</td><td>Prototipo funcional</td></tr>
-              <tr><td>UT3</td><td>Recepción, almacenamiento, gráficas y notificaciones web.</td><td>Mejora futura</td></tr>
+              <tr><td>UT3</td><td>Recepción por Web Serial, validación, gráfica Chart.js y envío a Supabase.</td><td>Implementada</td></tr>
             </tbody>
           </table>
         </div>

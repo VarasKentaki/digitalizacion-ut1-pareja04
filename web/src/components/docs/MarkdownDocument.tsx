@@ -69,6 +69,26 @@ export default function MarkdownDocument({ content, documentPath }: MarkdownDocu
     }
   }, [documentUrl])
 
+  const resolveLinkHref = useCallback((href?: string): string | undefined => {
+    if (!href || href.startsWith('#') || /^(?:[a-z]+:)?\/\//i.test(href) || href.startsWith('mailto:') || href.startsWith('tel:')) {
+      return href
+    }
+    try {
+      const resolved = new URL(href, documentUrl)
+      const contentPrefix = new URL(publicUrl('content/'), window.location.origin).pathname
+      if (!resolved.pathname.startsWith(contentPrefix)) return href
+      const relativePath = resolved.pathname.slice(contentPrefix.length)
+      if (/\.md$/i.test(resolved.pathname)) return resolved.href
+      if (href.endsWith('/') && manifest) {
+        const cleanDir = relativePath.replace(/\/+$/, '')
+        return `${manifest.repositoryUrl}/tree/${manifest.sourceRef}/${cleanDir}`
+      }
+      return resolved.href
+    } catch {
+      return href
+    }
+  }, [documentUrl, manifest])
+
   const handleLink = useCallback((event: MouseEvent<HTMLAnchorElement>, href?: string) => {
     if (!href) return
     if (href.startsWith('#')) {
@@ -95,11 +115,20 @@ export default function MarkdownDocument({ content, documentPath }: MarkdownDocu
 
   const handleMermaidError = useCallback(() => setMermaidFailureTheme(theme), [theme])
   const components: Components = {
-    a: ({ href, children, ...props }) => (
-      <a href={href} {...props} onClick={(event) => handleLink(event, href)}>
-        {children}
-      </a>
-    ),
+    a: ({ href, children, ...props }) => {
+      const resolvedHref = resolveLinkHref(href)
+      const isExternalDir = Boolean(href && href.endsWith('/') && resolvedHref?.startsWith('http'))
+      return (
+        <a
+          href={resolvedHref}
+          {...(isExternalDir ? { target: '_blank', rel: 'noreferrer' } : {})}
+          {...props}
+          onClick={(event) => handleLink(event, href)}
+        >
+          {children}
+        </a>
+      )
+    },
     img: ({ src, alt, ...props }) => (
       <img src={resolveSource(src)} alt={alt ?? ''} loading="lazy" {...props} />
     ),

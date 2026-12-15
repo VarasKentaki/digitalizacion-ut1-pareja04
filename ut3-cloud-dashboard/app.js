@@ -17,9 +17,13 @@ const CONFIG_DEFECTO = {
   TABLA: "telemetria", BAUDIOS: 115200, MAX_PUNTOS: 30,
 };
 const CFG = Object.assign({}, CONFIG_DEFECTO, typeof CONFIG !== "undefined" ? CONFIG : {});
+CFG.SUPABASE_URL = String(CFG.SUPABASE_URL || "").trim().replace(/\/+$/, "");
+CFG.SUPABASE_KEY = String(CFG.SUPABASE_KEY || "").trim();
 const hayConfig = typeof CONFIG !== "undefined";
 const nubeConfigurada =
-  !CFG.SUPABASE_URL.includes("TU-PROYECTO") && CFG.SUPABASE_KEY !== "TU_CLAVE_PUBLICA";
+  Boolean(CFG.SUPABASE_URL && CFG.SUPABASE_KEY) &&
+  !CFG.SUPABASE_URL.includes("TU-PROYECTO") &&
+  CFG.SUPABASE_KEY !== "TU_CLAVE_PUBLICA";
 
 // ---------- Referencias a la interfaz ----------
 const $ = (id) => document.getElementById(id);
@@ -32,7 +36,15 @@ const ui = {
 let contadorOk = 0, contadorError = 0;
 let puerto = null, lector = null, temporizadorSimulacion = null, leyendo = false;
 
-ui.empresa.innerHTML = `PYME: <strong>${CFG.EMPRESA}</strong> · Pareja: <strong>${CFG.PAREJA}</strong>`;
+function pintarCabeceraEmpresa() {
+  ui.empresa.textContent = "PYME: ";
+  const emp = document.createElement("strong");
+  emp.textContent = CFG.EMPRESA;
+  const par = document.createElement("strong");
+  par.textContent = CFG.PAREJA;
+  ui.empresa.append(emp, " · Pareja: ", par);
+}
+pintarCabeceraEmpresa();
 if (!hayConfig) {
   log("[INFO] No se ha encontrado config.js: copiad config.example.js como config.js. Mientras tanto podéis usar el modo simulación.");
 } else if (!nubeConfigurada) {
@@ -148,19 +160,27 @@ async function enviarANube(trama) {
     alert: trama.alert,
   }; // created_at lo añade el servidor
 
-  const respuesta = await fetch(url, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      apikey: CFG.SUPABASE_KEY,
-      Prefer: "return=minimal",
-    },
-    body: JSON.stringify(registro),
-  });
+  const controlador = typeof AbortController !== "undefined" ? new AbortController() : null;
+  const temporizador = controlador ? setTimeout(() => controlador.abort(), 5000) : null;
 
-  if (!respuesta.ok) {
-    const detalle = await respuesta.text().catch(() => "");
-    throw new Error(`HTTP ${respuesta.status}${detalle ? `: ${detalle}` : ""}`);
+  try {
+    const respuesta = await fetch(url, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        apikey: CFG.SUPABASE_KEY,
+        Prefer: "return=minimal",
+      },
+      body: JSON.stringify(registro),
+      ...(controlador ? { signal: controlador.signal } : {}),
+    });
+
+    if (!respuesta.ok) {
+      const detalle = await respuesta.text().catch(() => "");
+      throw new Error(`HTTP ${respuesta.status}${detalle ? `: ${detalle}` : ""}`);
+    }
+  } finally {
+    if (temporizador) clearTimeout(temporizador);
   }
 }
 
@@ -238,6 +258,12 @@ async function leerPuerto() {
   } finally {
     lector.releaseLock();
     await cierre;
+    if (leyendo) {
+      leyendo = false;
+      lector = null;
+      puerto = null;
+      ponerEstado("Desconectado", false);
+    }
   }
 }
 
