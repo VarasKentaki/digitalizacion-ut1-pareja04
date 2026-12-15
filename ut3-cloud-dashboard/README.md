@@ -12,6 +12,8 @@ Aplicación web para **Quesería Artesanal Montes de Zamora S.L.** que recoge la
 
 ## Esquema de datos (`public.telemetria`)
 
+![Proceso completo de la Micro:bit al dashboard y la base de datos en Supabase](../assets/diagrams/08-flujo-telemetria-ut3.svg)
+
 Endpoint REST: `POST {SUPABASE_URL}/rest/v1/telemetria`
 
 ```mermaid
